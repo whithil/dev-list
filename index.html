@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -33,8 +34,10 @@
     </script>
 
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
         /* Custom Checkbox Styling */
         .custom-checkbox {
             appearance: none;
@@ -64,7 +67,8 @@
         }
 
         .custom-checkbox:checked {
-            background-color: #10b981; /* Emerald 500 */
+            background-color: #10b981;
+            /* Emerald 500 */
             border-color: #10b981;
         }
 
@@ -80,14 +84,17 @@
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
@@ -95,24 +102,35 @@
         .item-card {
             transition: all 0.2s;
         }
+
         .item-card:hover {
             background-color: #f8fafc;
             transform: translateX(4px);
         }
+
         .item-checked {
             background-color: #ecfdf5 !important;
             border-color: #a7f3d0 !important;
         }
+
         .item-checked .lang-name {
             color: #065f46;
             font-weight: 500;
         }
     </style>
 </head>
+
 <body class="bg-slate-100 text-slate-800 h-screen overflow-hidden flex flex-col">
 
     <!-- Custom Tooltip Div for Segmented Bar -->
-    <div id="segment-tooltip" class="fixed pointer-events-none opacity-0 transition-opacity duration-150 bg-slate-900 text-slate-50 text-xs rounded-lg py-2 px-3 z-[100] shadow-xl border border-slate-700 w-max" style="top: 0; left: 0;"></div>
+    <div id="segment-tooltip"
+        class="fixed pointer-events-none opacity-0 transition-opacity duration-150 bg-slate-900 text-slate-50 text-xs rounded-lg py-2 px-3 z-[100] shadow-xl border border-slate-700 w-max"
+        style="top: 0; left: 0;"></div>
+
+    <!-- Tooltip for Languages -->
+    <div id="lang-tooltip"
+        class="fixed pointer-events-none opacity-0 transition-opacity duration-150 bg-slate-800 text-slate-100 text-xs rounded-lg py-2 px-3 z-[110] shadow-xl border border-slate-600 max-w-xs leading-relaxed"
+        style="top: 0; left: 0; display: none;"></div>
 
     <!-- Header -->
     <header class="bg-white border-b border-slate-200 shadow-sm z-10 shrink-0">
@@ -121,22 +139,26 @@
                 <div class="bg-brand-600 text-white p-2 rounded-lg">
                     <i class="fa-solid fa-code text-xl"></i>
                 </div>
-                <h1 class="text-xl font-bold text-slate-900 tracking-tight">SintaxeMap <span class="text-brand-600">300</span></h1>
+                <h1 class="text-xl font-bold text-slate-900 tracking-tight">SintaxeMap <span
+                        class="text-brand-600">300</span></h1>
             </div>
             <p class="hidden sm:block text-sm text-slate-500">Mapeamento Universal de Linguagens & Marcações</p>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 overflow-hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-8">
-        
+    <main
+        class="flex-1 overflow-hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-8">
+
         <!-- Left Column: The 100 List -->
         <div class="w-full lg:w-2/3 h-full overflow-y-auto pr-2 pb-10" id="list-container">
             <div class="mb-6">
                 <h2 class="text-2xl font-bold text-slate-800 mb-2">Checklist de Domínio</h2>
-                <p class="text-slate-600">Selecione as tecnologias que você já domina ou tem proficiência. São exatamente 300 itens categorizados, abrangendo todo o espectro do desenvolvimento de software e dados.</p>
+                <p class="text-slate-600">Selecione as tecnologias que você já domina ou tem proficiência. São
+                    exatamente 300 itens categorizados, abrangendo todo o espectro do desenvolvimento de software e
+                    dados.</p>
             </div>
-            
+
             <div id="categories-wrapper" class="space-y-8">
                 <!-- Injetado via JS -->
             </div>
@@ -144,11 +166,13 @@
 
         <!-- Right Column: Data-bound Dashboard -->
         <div class="w-full lg:w-1/3 h-full overflow-y-auto lg:overflow-visible pb-10 lg:pb-0">
-            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 lg:sticky lg:top-0 flex flex-col h-full max-h-[calc(100vh-8rem)] overflow-y-auto">
-                
+            <div
+                class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 lg:sticky lg:top-0 flex flex-col h-full max-h-[calc(100vh-8rem)] overflow-y-auto">
+
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="text-xl font-bold text-slate-800">Seu Progresso</h3>
-                    <button onclick="resetProgress()" class="text-sm text-red-500 hover:text-red-700 transition-colors px-3 py-1 rounded-md hover:bg-red-50">
+                    <button onclick="resetProgress()"
+                        class="text-sm text-red-500 hover:text-red-700 transition-colors px-3 py-1 rounded-md hover:bg-red-50">
                         <i class="fa-solid fa-rotate-left mr-1"></i> Resetar
                     </button>
                 </div>
@@ -156,29 +180,35 @@
                 <!-- Global Progress -->
                 <div class="bg-slate-50 rounded-xl p-5 border border-slate-100 mb-6">
                     <div class="flex justify-between items-end mb-3">
-                        <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Cobertura Geral</span>
+                        <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Cobertura
+                            Geral</span>
                         <div class="text-3xl font-bold text-brand-600">
                             <span id="global-count">0</span><span class="text-lg text-slate-400">/300</span>
                         </div>
                     </div>
-                    
+
                     <!-- Segmented Progress Bar -->
-                    <div class="w-full bg-slate-200 rounded-full h-4 mb-2 flex overflow-hidden cursor-crosshair" id="segmented-progress-bar">
+                    <div class="w-full bg-slate-200 rounded-full h-4 mb-2 flex overflow-hidden cursor-crosshair"
+                        id="segmented-progress-bar">
                         <!-- Fatias Injetadas via JS -->
                     </div>
-                    
-                    <p id="level-title" class="text-sm text-center font-medium text-emerald-600 mt-4 bg-emerald-50 py-1.5 rounded-md border border-emerald-100">Iniciante Curioso</p>
+
+                    <p id="level-title"
+                        class="text-sm text-center font-medium text-emerald-600 mt-4 bg-emerald-50 py-1.5 rounded-md border border-emerald-100">
+                        Iniciante Curioso</p>
                 </div>
 
                 <div class="flex gap-2 mb-4 border-b border-slate-100 pb-4">
-                    <button id="btn-share" onclick="shareState()" class="flex-1 bg-brand-50 text-brand-600 hover:bg-brand-100 border border-brand-200 font-medium py-2 px-2 rounded-lg text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                    <button id="btn-share" onclick="shareState()"
+                        class="flex-1 bg-brand-50 text-brand-600 hover:bg-brand-100 border border-brand-200 font-medium py-2 px-2 rounded-lg text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm">
                         <i class="fa-solid fa-link"></i> <span>Compartilhar</span>
                     </button>
-                    <button id="btn-copy" onclick="copyNames()" class="flex-1 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 font-medium py-2 px-2 rounded-lg text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                    <button id="btn-copy" onclick="copyNames()"
+                        class="flex-1 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 font-medium py-2 px-2 rounded-lg text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm">
                         <i class="fa-regular fa-copy"></i> <span>Copiar Nomes</span>
                     </button>
                 </div>
-                
+
                 <!-- Category Stats injected via JS -->
                 <div id="category-stats-wrapper" class="space-y-2 flex-1 overflow-y-auto pr-2 custom-scrollbar">
                     <!-- Injetado via JS -->
@@ -283,6 +313,319 @@
             }
         ];
 
+        // Dicionário de Produtos/Projetos Famosos (Dicas de Cobertura)
+        const langHints = {
+            "HTML": "Google Chrome, Mozilla Firefox, Safari, Edge",
+            "CSS": "Bootstrap, TailwindCSS, Bulma, Foundation",
+            "JavaScript": "React, Angular, Vue.js, Node.js",
+            "TypeScript": "VS Code, Angular, NestJS, Supabase",
+            "SASS / SCSS": "Bootstrap, Bulma, GitLab, StackOverflow",
+            "LESS": "Bootstrap 3, Semantic UI, Ant Design",
+            "Stylus": "Vuetify (antigo), Roots, Express",
+            "PostCSS": "TailwindCSS, Autoprefixer, Next.js",
+            "JSX": "React, Next.js, Gatsby, Preact",
+            "TSX": "React + TypeScript, Remix, Mantine",
+            "WebAssembly (Wasm)": "Figma, AutoCAD Web, Unity Web",
+            "Vue (SFC)": "GitLab, Laravel Spark",
+            "Svelte": "SvelteKit, Vercel, IBM, The New York Times",
+            "HTMX": "Django, Go Servers, Phoenix",
+            "Alpine.js": "Livewire, Tailwind UI, Statamic",
+            "Tailwind Classes": "Tailwind UI, OpenAI, Next.js",
+            "Qwik": "Builder.io, Partytown",
+            "Astro": "Firebase Docs, Trivago, NordVPN",
+            "HAML": "Ruby on Rails, GitLab, Discourse",
+            "CSS-in-JS": "Styled Components, Emotion, MUI",
+            "CoffeeScript": "Atom Editor (antigo), DropBox",
+            "ClojureScript": "CircleCI, Roam Research, Nubank",
+            "ReScript": "Facebook Messenger, Vercel (antigo)",
+            "WGSL (WebGPU)": "Three.js, Babylon.js",
+            "ActionScript": "Flash Player, Habbo Hotel, Club Penguin",
+            "VBScript (Web)": "Internet Explorer, ASP Classic",
+            "XHTML": "W3C Validator, Leitores ePub",
+
+            "Python": "Instagram, Spotify, YouTube, Reddit",
+            "Java": "Android, Spring Boot, LinkedIn, Netflix",
+            "C": "Linux Kernel, Git, PostgreSQL, Windows OS",
+            "C++": "Unreal Engine, Chrome, Windows, Photoshop",
+            "C#": "Unity Engine, StackOverflow, Windows Apps",
+            "Go": "Docker, Kubernetes, Twitch, Uber",
+            "Rust": "Discord, Firefox (Servo), Cloudflare",
+            "Ruby": "GitHub, Shopify, Airbnb, Hulu",
+            "PHP": "WordPress, Wikipedia, Facebook (Hack)",
+            "Swift": "iOS OS, macOS, Lyft, WhatsApp (iOS)",
+            "Kotlin": "Android OS, Trello, Coursera, Evernote",
+            "Dart": "Flutter, Google Ads, Alibaba",
+            "Objective-C": "iOS (antigo), macOS (antigo)",
+            "Visual Basic .NET": "Sistemas Corporativos Legados, ERPs",
+            "Lua": "Roblox, World of Warcraft (UI), Redis",
+            "Perl": "DuckDuckGo, Amazon (antigo), cPanel",
+            "R": "Google Analytics, Finanças",
+            "Julia": "MIT, NASA, Modelagem Climática",
+            "Zig": "Bun, Uber (Ferramentas), TigerBeetle",
+            "Nim": "Status.im, Emuladores",
+            "V": "Vlang OS, CLI Rápida",
+            "Crystal": "Kemal, Lucky",
+            "Groovy": "Jenkins, Gradle, Jira",
+            "Delphi / Object Pascal": "Skype (antigo), FL Studio (antigo)",
+            "Fortran": "NASA, Previsão do Tempo, Supercomputadores",
+            "COBOL": "Sistemas Bancários, Mainframes IBM",
+            "Ada": "Sistemas de Aviação (Boeing, Airbus)",
+            "D": "Facebook (Ferramentas), Remedy Games",
+            "Hack": "Facebook, Slack",
+            "Pascal": "TeX, Apple Lisa, Lazarus",
+            "ALGOL": "Pesquisa Acadêmica Histórica",
+            "BASIC": "Apple II, Commodore 64",
+            "Logo": "Softwares Educacionais da Tartaruga",
+            "Smalltalk": "Squeak, Pharo, Scratch (Versão 1)",
+            "Eiffel": "Sistemas de Defesa e Segurança",
+            "Simula": "Linguagens Orientadas a Objetos Iniciais",
+            "PL/I": "Sistemas Legados IBM",
+            "RPG": "IBM AS/400, iSeries",
+            "ABAP": "SAP ERP",
+            "Apex": "Salesforce CRM",
+            "Vala": "Elementary OS, GNOME",
+            "Haxe": "Dead Cells, Papers Please",
+            "ColdFusion": "Sistemas Governamentais dos EUA",
+            "FoxPro": "Sistemas de Gestão Antigos dBase",
+            "Modula-2": "Sistemas Embarcados Aviônicos",
+
+            "Haskell": "Cardano, Facebook Anti-spam, GitHub Semantic",
+            "Elixir": "Discord, PagerDuty, Pinterest",
+            "Erlang": "WhatsApp, Ericsson, RabbitMQ",
+            "Clojure": "Nubank, Walmart, Apple",
+            "Scala": "Twitter, LinkedIn, Apache Spark",
+            "F#": "Jet.com, Finanças Quantitativas",
+            "Lisp": "AutoCAD (AutoLISP), Emacs (Elisp)",
+            "Prolog": "IBM Watson, Sistemas Especialistas",
+            "OCaml": "Docker Desktop, Bloomberg",
+            "MATLAB / Octave": "Engenharia Automotiva, Robótica",
+            "Racket": "Naughty Dog, Sistemas Educacionais",
+            "Scheme": "GIMP, GNU Guile",
+            "Elm": "NoRedInk, Blissfully",
+            "PureScript": "Lumi, Prezi",
+            "Coq": "CompCert, Compilador Verificado C",
+            "Agda": "Pesquisa, Verificação Formal",
+            "Idris": "Pesquisa de Tipos Dependentes",
+            "Wolfram Language": "Mathematica, Wolfram Alpha, Siri",
+            "APL": "Mercado Financeiro Tradicional",
+            "Gleam": "Ecossistema Erlang Seguro",
+            "Roc": "Nova Linguagem do Criador do Elm",
+            "Lean": "Matemática Formal, Microsoft",
+            "F*": "Projeto Everest (Microsoft)",
+            "TLA+": "AWS, Azure Cosmos DB",
+            "Alloy": "Modelagem de Software Robusta",
+            "Z Notation": "Sistemas Críticos (Ferrovias, Aviação)",
+            "J": "Análise de Dados Estatísticos Vetoriais",
+            "K": "Bancos de Dados In-Memory (Finanças)",
+            "Q": "kdb+ (Plataforma Wall Street Trading)",
+            "Forth": "Sonda Rosetta, Sistemas Simples",
+
+            "Bash / Shell Script": "Linux CLI, macOS Terminal",
+            "Zsh": "macOS Default, Oh My Zsh",
+            "Fish": "Fish Shell",
+            "PowerShell": "Windows Admin, Azure CLI",
+            "Batch Script (cmd)": "Automação Windows Legado",
+            "AWK": "Processamento de Logs Unix",
+            "Sed": "Manipulação de Arquivos Unix",
+            "Tcl": "Cisco Routers, Redis Tests",
+            "AppleScript": "Automação macOS",
+            "AutoHotkey": "Macros Windows, Atalhos Customizados",
+            "AutoIt": "Instalação Automatizada Windows",
+            "VBScript": "Scripts Windows Administrativos",
+            "Makefile": "Builds C/C++ Linux Nativo",
+            "CMake": "KDE, OpenCV, MySQL, Blender",
+            "Dockerfile": "Docker, Kubernetes, Infra",
+            "Justfile": "Builds em Projetos Rust",
+            "Nushell": "Shell Estruturado Cross-platform",
+            "Nix": "NixOS, Nix Package Manager",
+            "Starlark (Bazel)": "TensorFlow, Builds Google Cloud",
+            "Vim script": "Vim, Neovim, Plugins de Edição",
+            "Emacs Lisp": "Emacs, Spacemacs, Doom Emacs",
+            "Ksh": "UNIX AIX, HP-UX",
+            "Csh": "BSD UNIX Legado",
+            "Tcsh": "FreeBSD",
+            "Puppet": "DevOps Infraestrutura Corporativa",
+            "Chef": "Facebook Infra, AWS OpsWorks",
+            "Ansible (YAML)": "Red Hat Ansible, Config Azure/AWS",
+            "Terraform (HCL)": "Provisionamento AWS, GCP, Oracle",
+            "Packer": "Imagens AWS AMI, Droplets DO",
+            "Vagrantfile": "Máquinas Virtuais de Desenvolvimento",
+
+            "SQL": "Bancos de Dados Relacionais Padrão",
+            "PL/SQL": "Oracle Database",
+            "T-SQL": "Microsoft SQL Server, Azure SQL",
+            "GraphQL": "GitHub API, Facebook, Shopify",
+            "Cypher (Neo4j)": "Grafos Neo4j, Recomendações",
+            "SPARQL": "Wikidata, DBpedia",
+            "KQL (Kusto)": "Azure Data Explorer, App Insights",
+            "PromQL": "Prometheus, Grafana Dashboards",
+            "LogQL": "Loki (Grafana Logging)",
+            "InfluxQL": "InfluxDB (Séries Temporais, IoT)",
+            "MQL (MongoDB)": "MongoDB, Atlas Cloud",
+            "CQL (Cassandra)": "Netflix, Apple, Uber Engine",
+            "Gremlin": "Amazon Neptune, JanusGraph",
+            "DBML": "dbdiagram.io, Esquemas Relacionais",
+            "Prisma Schema": "Next.js ORM, Node.js Backends",
+            "DAX": "Power BI, Excel Power Pivot",
+            "MDX": "Microsoft Analysis Services",
+            "OData": "SAP, APIs REST Microsoft Corporativas",
+            "LINQ": ".NET Entity Framework",
+            "Datalog": "Datomic, Raciocínio Dedutivo",
+            "AQL (ArangoDB)": "ArangoDB (Multi-model)",
+            "N1QL (Couchbase)": "Couchbase (Game Analytics)",
+            "HiveQL": "Apache Hive, Hadoop Data Warehouse",
+            "Presto / Trino SQL": "Facebook Analytics, Uber (Big Data)",
+            "Snowflake SQL": "Snowflake Data Cloud",
+            "BigQuery SQL": "Google BigQuery Data Warehouse",
+            "Elasticsearch DSL": "Busca Elasticsearch, Kibana Docs",
+            "Splunk SPL": "Analítica de Segurança de Logs (SIEM)",
+            "SurrealQL": "SurrealDB Relational Graph",
+            "EdgeQL (Gel)": "Gel (antigo EdgeDB)",
+
+            "JSON": "APIs REST, Configurações Web",
+            "YAML": "Kubernetes, Docker Compose, Swagger",
+            "XML": "SOAP APIs, RSS, Maven, Android UI",
+            "CSV": "Planilhas Excel, Data Science (Pandas)",
+            "TOML": "Cargo (Rust), Poetry (Python)",
+            "INI": "Windows Config, PHP.ini",
+            "HCL (HashiCorp)": "Terraform, Vault, Consul",
+            "Protocol Buffers": "gRPC, Google Cloud APIs",
+            "JSON5": "Arquivos de Config, Babel",
+            "Edn": "Clojure, Datomic Configuration",
+            "BSON": "Drivers MongoDB Internos",
+            "Properties": "Java Spring Boot Config",
+            "Avro": "Apache Kafka (Esquemas)",
+            "Parquet (Schema)": "Hadoop, Spark, Data Lakes",
+            "Thrift": "Apache Cassandra (antigo), Evernote",
+            "FlatBuffers": "Jogos Mobile, TensorFlow Lite",
+            "MessagePack": "Redis Scripting, Pinterest Cache",
+            "CSON": "Atom Editor (Configurações)",
+            "RON": "Amethyst Engine, Bevy (Rust)",
+            "Dhall": "Manifestos Kubernetes Type-Safe",
+            "Cap'n Proto": "Sandstorm.io, Cloudflare Workers",
+            "CBOR": "WebAuthn, Certificados Digitais, IoT",
+            "UBJSON": "Formatos Binários Embarcados Leves",
+            "Smile": "Elasticsearch (Protocolo Otimizado)",
+            "Gherkin (Cucumber)": "Testes BDD (Dado/Quando/Então)",
+            "Cue": "Validação de Config Cloud Native",
+            "Jsonnet": "Databricks, Dashboards Grafana",
+            "Kustomize": "Kubernetes Manifest Management (Nativo)",
+            "Helm": "Kubernetes Package Manager",
+            "XSD (XML Schema)": "NFe (Notas Fiscais Eletrônicas)",
+            "GeoJSON": "Google Maps, Leaflet, Mapbox",
+            "MAPFILE": "MapServer",
+
+            "Markdown": "GitHub Readme, Notion, Slack, Discord",
+            "LaTeX": "Artigos Científicos, Trabalhos Acadêmicos",
+            "AsciiDoc": "Documentação O'Reilly, Git Book",
+            "reStructuredText": "Python Docs (Sphinx), ReadTheDocs",
+            "MDX": "Next.js Blogs, Gatsby, Storybook",
+            "Org-mode": "Emacs Tarefas, Notas Estruturadas",
+            "Textile": "Jira (Legado), Redmine Wikis",
+            "Wikitext": "Wikipedia, Fandom, MediaWiki",
+            "Groff / Troff": "Man Pages (Unix Manuals)",
+            "MJML": "Templates de E-mail Responsivos",
+            "BibTeX": "Referências Bibliográficas LaTeX",
+            "RTF": "WordPad, TextEdit (Mac)",
+            "RMarkdown": "Relatórios RStudio, Documentos Knitr",
+            "Typst": "Alternativa Flexível ao LaTeX",
+            "Markdoc": "Stripe Docs, Next.js Custom Docs",
+            "DITA": "Manuais Técnicos Corporativos Complexos",
+            "DocBook": "Manuais Linux Open Source, O'Reilly",
+            "Man page format": "Comandos Linux/Unix CLI",
+            "Pod (Perl)": "Documentação Perl Nativa",
+            "SGML": "Precursor Histórico do HTML/XML",
+            "Mdoc": "BSD Man Pages Format",
+            "Texinfo": "Documentação Ecossistema GNU",
+            "MathML": "Equações Matemáticas na Web",
+            "MusicXML": "Finale, Sibelius, MuseScore",
+            "LilyPond": "Partituras Musicais Texto",
+            "Fountain (Screenplay)": "Roteiros de Cinema (Texto Simples)",
+            "Creole": "Wikis Alternativas, DokuWiki",
+            "BBCode": "Fóruns (phpBB, vBulletin)",
+            "OpenAPI / Swagger": "Documentação Interativa de APIs REST",
+            "AsyncAPI": "APIs com Mensageria (Kafka)",
+            "KML": "Google Earth, ArcGIS, QGIS Mapas",
+
+            "Mermaid": "GitHub Docs, GitLab, Notion Diagrams",
+            "PlantUML": "Documentação UML de Arquitetura em IDEs",
+            "DOT (Graphviz)": "Doxygen, Terraform Graph Visuals",
+            "SVG": "Ícones Web, React Icons, Logotipos",
+            "UML (XMI)": "Enterprise Architect, Lucidchart OMF",
+            "BPMN (XML)": "Camunda, Bizagi Workflow Models",
+            "D2": "Diagramas Tecnológicos (Alternativa ao Mermaid)",
+            "Structurizr (DSL)": "Modelo C4 de Arquitetura",
+            "Draw.io (XML)": "diagrams.net Integrations (Confluence)",
+            "UMLet": "Rascunhos Rápidos de Diagramas UML",
+            "TikZ": "Diagramas Vetoriais em Ambientes LaTeX",
+            "Asymptote": "Gráficos Matemáticos Vetoriais",
+            "Gnuplot": "Análise Estatística Bash/CLI",
+            "Pikchr": "SQLite Docs Diagrams",
+            "Blockdiag": "Esquemas de Rede e Diagramas em Bloco",
+            "Nomnoml": "Diagramas UML com UI Minimalista/Sassy",
+            "Vega / Vega-Lite": "Visuais Gráficos Declarativos (JSON)",
+            "ECharts (Option JSON)": "Apache ECharts, Dashboards Dinâmicos",
+            "X3D": "Gráficos 3D ISO para Aplicações Web",
+            "VRML": "Mundos Virtuais Web Antigos",
+            "Kroki": "Geração Unificada de Diagramas Web API",
+            "PGFPlots": "Gráficos Científicos e Financeiros em LaTeX",
+            "Metapost": "Gráficos Geométricos Matemáticos Metafont",
+            "GraphML": "yEd Graph Editor",
+            "GML (Graph Modeling Language)": "Redes Complexas, Gephi Import",
+
+            "Jinja2": "Flask, Ansible, dbt (Data Build Tool)",
+            "EJS": "Express.js, Node.js Frontends Simples",
+            "Handlebars": "Ember.js, Ghost Blog Themes",
+            "Mustache": "Múltiplas Linguagens Templates Logic-less",
+            "Liquid": "Shopify Storefront, Jekyll Blogs",
+            "Twig": "Symfony Framework, Drupal",
+            "Blade": "Laravel (Ecossistema PHP)",
+            "Velocity": "Apache, Jira Notificações E-mail",
+            "Thymeleaf": "Java Spring Boot Views",
+            "Freemarker": "Keycloak, Apache OFBiz, Alfresco",
+            "Smarty": "PrestaShop, CMS Clássicos em PHP",
+            "Nunjucks": "Mozilla, Eleventy (11ty) Static Gen",
+            "ERB (Ruby)": "Ruby on Rails Views Nativo",
+            "Razor (C#)": "ASP.NET Core, Blazor (Microsoft)",
+            "Latte": "Nette Framework (PHP)",
+            "Mako": "Reddit (antigo), Pylons Framework",
+            "Tera": "Rust (Rocket/Actix Web Ecosystem)",
+            "Go Templates": "Hugo SSG, Helm Charts, Kubernetes Config",
+            "Django Templates": "Django (Fullstack Python)",
+            "Pug / Jade": "Express.js (Sintaxe HTML Compacta)",
+            "Volt": "Phalcon (Ecossistema PHP Otimizado em C)",
+            "Chameleon": "Pyramid (Web Framework Python)",
+            "Cheetah": "Geradores Dinâmicos de Código Python",
+            "Genshi": "Trac (Bugtracker), Sistemas XML Python",
+            "ClearSilver": "Google Groups HTML Templates (antigo)",
+
+            "Assembly (x86)": "Drivers Windows/Linux, Core OS, Emuladores",
+            "Assembly (ARM)": "Kernel iOS/Android, Raspberry Pi, Switch",
+            "VHDL": "FPGA, Sistemas de Radar Aviação",
+            "Verilog": "Design de Processadores (Intel/AMD)",
+            "GDScript (Godot)": "Jogos Indies Godot Engine",
+            "Solidity": "Ethereum Smart Contracts, Tokens NTFs",
+            "Regex (Expressões Regulares)": "Mecanismos de Busca e Validação de Inputs em todas as linguagens",
+            "GLSL / HLSL (Shaders)": "Minecraft Shaders, Modificadores Unity, WebGL",
+            "SPIR-V": "Vulkan Shaders de Médio Nível Intermediários",
+            "YARA (Rules)": "Antivírus CrowdStrike, Detecção de Malware",
+            "eBPF": "Cilium, Sysdig (Monitoramento Dinâmico Kernel Linux)",
+            "Assembly (MIPS)": "Roteadores Wi-Fi Antigos, Emulação PS1/PS2",
+            "Assembly (RISC-V)": "Pesquisa de Hardware e Chips Open Source",
+            "Assembly (6502)": "NES (Nintendinho), Atari 2600, Computadores 8-bit Clássicos",
+            "SystemVerilog": "Design de Chips SoCs Complexos e Validação de HW",
+            "LLVM IR": "Clang, Otimização de Compilador Interno Rust/Swift",
+            "CUDA": "Treinamento IA Deep Learning, TensorFlow, ChatGPT GPU",
+            "OpenCL": "Processamento Paralelo Eficiente para Placas Gráficas AMD/Radeon",
+            "MSL (Metal)": "Motor Gráfico macOS, Desenvolvimento iOS Games Nativos",
+            "GML (GameMaker)": "Undertale, Hotline Miami, Jogos Indies Sucesso",
+            "Unreal Blueprints": "Sistemas Fortnite, Final Fantasy 7 Remake (UE Visual Scripting)",
+            "Vyper": "Contratos Finanças Descentralizadas (DeFi) e Blockchains em Python Seguro",
+            "Move (Aptos/Sui)": "Diem (Meta Crypto Antigo), Novo Ecossistema Aptos Blockchain",
+            "Cairo (Starknet)": "Starknet (Rollups de Conhecimento Zero Ethereum - ZK-Rollups)",
+            "G-code": "Controle Numérico de Impressoras 3D, Plotters e Máquinas CNC"
+        };
+
         // 61 Ranks Únicos (Evolução a cada 5 linguagens)
         const rankTiers = [
             { min: 0, title: "Nenhuma tecnologia selecionada", cls: "text-slate-500 bg-slate-100 border-slate-200" },
@@ -377,7 +720,7 @@
             const categoriesWrapper = document.getElementById('categories-wrapper');
             const statsWrapper = document.getElementById('category-stats-wrapper');
             const segmentedBar = document.getElementById('segmented-progress-bar');
-            
+
             categoriesWrapper.innerHTML = '';
             statsWrapper.innerHTML = '';
             segmentedBar.innerHTML = '';
@@ -387,7 +730,7 @@
                 // 1. Build List Section
                 const section = document.createElement('div');
                 section.className = "bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden";
-                
+
                 const header = document.createElement('div');
                 header.className = "px-6 py-4 border-b border-slate-100 flex items-center gap-3 bg-slate-50";
                 header.innerHTML = `
@@ -404,18 +747,49 @@
                 category.items.forEach(lang => {
                     const id = `item-${globalCounter}`;
                     const isChecked = !!state[id];
-                    
+
                     const itemDiv = document.createElement('label');
-                    itemDiv.className = `item-card flex items-center p-3 m-1 rounded-lg border border-transparent cursor-pointer ${isChecked ? 'item-checked' : 'hover:bg-slate-50'}`;
+                    itemDiv.className = `item-card flex items-center p-3 m-1 rounded-lg border border-transparent cursor-pointer relative ${isChecked ? 'item-checked' : 'hover:bg-slate-50'}`;
                     itemDiv.innerHTML = `
                         <div class="flex items-center justify-center w-8 text-xs font-bold text-slate-400 mr-2">${globalCounter}.</div>
                         <input type="checkbox" id="${id}" class="custom-checkbox mr-3" ${isChecked ? 'checked' : ''} onchange="toggleItem('${id}', '${category.id}')">
                         <span class="lang-name text-slate-700 flex-1">${lang}</span>
                     `;
+
+                    // Listeners de Tooltip (Hover e Touch)
+                    itemDiv.addEventListener('mouseenter', (e) => showLangTooltip(lang, e));
+                    itemDiv.addEventListener('mousemove', (e) => moveLangTooltip(e));
+                    itemDiv.addEventListener('mouseleave', hideLangTooltip);
+
+                    let touchTimeout;
+                    itemDiv.addEventListener('touchstart', (e) => {
+                        // Aguarda 400ms para mostrar a dica no touch, sentindo como "hold"
+                        touchTimeout = setTimeout(() => {
+                            showLangTooltip(lang, e.touches[0]);
+                        }, 400);
+                    }, { passive: true });
+
+                    itemDiv.addEventListener('touchmove', () => {
+                        clearTimeout(touchTimeout);
+                        hideLangTooltip();
+                    }, { passive: true });
+
+                    itemDiv.addEventListener('touchend', () => {
+                        clearTimeout(touchTimeout);
+                        setTimeout(hideLangTooltip, 2000); // Exibe a dica por 2 segundos ao soltar
+                    }, { passive: true });
+
+                    itemDiv.addEventListener('contextmenu', (e) => {
+                        const tt = document.getElementById('lang-tooltip');
+                        if (tt && tt.style.opacity === '1') {
+                            e.preventDefault(); // Impede o menu de contexto se a dica apareceu
+                        }
+                    });
+
                     listGrid.appendChild(itemDiv);
                     globalCounter++;
                 });
-                
+
                 section.appendChild(listGrid);
                 categoriesWrapper.appendChild(section);
 
@@ -437,13 +811,13 @@
                 segment.id = `segment-${category.id}`;
                 segment.className = `${category.barBg} h-full transition-all duration-500 relative hover:brightness-110`;
                 segment.style.width = '0%';
-                
+
                 // Segment Tooltip Events
                 segment.addEventListener('mouseenter', () => {
                     const tooltip = document.getElementById('segment-tooltip');
                     const count = document.getElementById(`count-${category.id}`).textContent;
                     const percent = Math.round((parseInt(count) / category.items.length) * 100) || 0;
-                    
+
                     tooltip.innerHTML = `
                         <div class="flex items-center gap-2 mb-1">
                             <div class="w-2.5 h-2.5 rounded-full ${category.barBg}"></div>
@@ -474,9 +848,9 @@
         function toggleItem(id, categoryId) {
             const checkbox = document.getElementById(id);
             const label = checkbox.closest('label');
-            
+
             state[id] = checkbox.checked;
-            
+
             if (checkbox.checked) {
                 label.classList.add('item-checked');
             } else {
@@ -487,6 +861,52 @@
             updateDashboard();
         }
 
+        // Funções do Tooltip de Linguagens / Produtos
+        function showLangTooltip(lang, e) {
+            const hint = langHints[lang];
+            if (!hint) return;
+            const tooltip = document.getElementById('lang-tooltip');
+            tooltip.innerHTML = `<span class="font-bold text-brand-400">${lang}:</span> <span class="text-slate-300">${hint}</span>`;
+            tooltip.style.display = 'block';
+
+            tooltip.getBoundingClientRect(); // Força o reflow para a transição
+            tooltip.style.opacity = '1';
+
+            moveLangTooltip(e, tooltip);
+        }
+
+        function moveLangTooltip(e, tooltipEl) {
+            const tooltip = tooltipEl || document.getElementById('lang-tooltip');
+            if (tooltip.style.display === 'none') return;
+
+            let x = e.clientX + 15;
+            let y = e.clientY + 15;
+
+            const rect = tooltip.getBoundingClientRect();
+            // Evita vazar os cantos
+            if (x + rect.width > window.innerWidth) {
+                x = e.clientX - rect.width - 15;
+            }
+            if (y + rect.height > window.innerHeight) {
+                y = e.clientY - rect.height - 15;
+            }
+
+            tooltip.style.left = Math.max(0, x) + 'px';
+            tooltip.style.top = Math.max(0, y) + 'px';
+        }
+
+        function hideLangTooltip() {
+            const tooltip = document.getElementById('lang-tooltip');
+            if (tooltip) {
+                tooltip.style.opacity = '0';
+                setTimeout(() => {
+                    if (tooltip.style.opacity === '0') {
+                        tooltip.style.display = 'none';
+                    }
+                }, 150);
+            }
+        }
+
         // Update Stats dynamically
         function updateDashboard() {
             let totalChecked = 0;
@@ -494,7 +914,7 @@
 
             db.forEach(category => {
                 let categoryChecked = 0;
-                
+
                 category.items.forEach(() => {
                     if (state[`item-${currentGlobalCounter}`]) {
                         categoryChecked++;
@@ -505,7 +925,7 @@
 
                 // Update category Legend
                 document.getElementById(`count-${category.id}`).textContent = categoryChecked;
-                
+
                 // Update Segment Width based on total 300 possible items
                 const segment = document.getElementById(`segment-${category.id}`);
                 const percentOfTotal = (categoryChecked / totalItems) * 100;
@@ -517,7 +937,7 @@
 
             // Update Level Title dynamically reading from rankTiers array
             const levelEl = document.getElementById('level-title');
-            
+
             let currentRank = rankTiers[0];
             for (let i = 0; i < rankTiers.length; i++) {
                 if (totalChecked >= rankTiers[i].min) {
@@ -544,13 +964,13 @@
         function resetProgress() {
             state = {};
             saveState();
-            
+
             // Desmarcar todas as checkboxes visualmente sem reconstruir o DOM
             document.querySelectorAll('.custom-checkbox').forEach(cb => {
                 cb.checked = false;
                 cb.closest('label').classList.remove('item-checked');
             });
-            
+
             // Atualizar os gráficos e pontuações
             updateDashboard();
         }
@@ -571,7 +991,7 @@
                 const btn = document.getElementById(btnId);
                 btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>${successMsg}</span>`;
                 btn.className = `flex-1 bg-emerald-100 text-emerald-700 border border-emerald-300 font-medium py-2 px-2 rounded-lg text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm`;
-                
+
                 setTimeout(() => {
                     btn.innerHTML = originalHTML;
                     btn.className = originalClasses;
@@ -586,13 +1006,13 @@
         function shareState() {
             // Otimiza o objeto p/ gastar menos caracteres no base64 (remove os false)
             const optimizedState = {};
-            for(let key in state) {
-                if(state[key]) optimizedState[key] = 1; 
+            for (let key in state) {
+                if (state[key]) optimizedState[key] = 1;
             }
-            
+
             const base64State = btoa(JSON.stringify(optimizedState));
             const shareUrl = window.location.origin + window.location.pathname + '?s=' + base64State;
-            
+
             const btn = document.getElementById('btn-share');
             fallbackCopyTextToClipboard(shareUrl, 'btn-share', 'Link Copiado!', btn.innerHTML, btn.className);
         }
@@ -612,7 +1032,7 @@
             });
 
             const btn = document.getElementById('btn-copy');
-            if(selectedNames.length === 0) {
+            if (selectedNames.length === 0) {
                 fallbackCopyTextToClipboard("Vazio", 'btn-copy', 'Lista Vazia!', btn.innerHTML, btn.className);
                 return;
             }
@@ -626,4 +1046,5 @@
 
     </script>
 </body>
+
 </html>
